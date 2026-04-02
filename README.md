@@ -2,8 +2,6 @@
 
 A Chrome extension that searches your own X posts by keyword and bulk-deletes every match. Built for people who want to clean up old takes without doing it one tweet at a time.
 
-Built by [.87 🌵](https://x.com/ofalamin) · [t.me/Labs87](https://t.me/Labs87) · [github.com/1momoh](https://github.com/1momoh)
-
 ---
 
 ![Extension popup preview](icons/icon128.png)
@@ -122,15 +120,7 @@ x-keyword-deleter/
     └── icon128.png
 ```
 
----
 
-## How it works (technical)
-
-When you click Start, `popup.js` navigates an X tab to the search URL, waits for `tabs.onUpdated` to fire `complete`, then calls `chrome.scripting.executeScript` to inject the `xkdDeleter` function directly into the page with your keyword and handle as arguments.
-
-The injected function runs in the page's own JavaScript context — same environment X uses — so it has direct DOM access with no cross-context friction. It uses `MutationObserver` to wait for tweet articles to appear before starting the deletion loop, and a `WeakSet` to track which articles have already been processed so it never double-attempts or miscount empty rounds.
-
-Logs write to `window.__xkdLogs[]`. The popup polls this array every 800ms via another `executeScript` call and renders each entry to the Activity Log.
 
 ---
 
